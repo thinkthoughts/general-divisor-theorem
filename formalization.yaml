@@ -1,0 +1,290 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 for the General Divisor Theorem formalization.
+#
+# Lines containing "TODO" record information that requires confirmation by the
+# responsible maintainer before any Palomar submission. They were left as markers
+# deliberately: no personal details, affiliations, ORCID identifiers, review
+# endorsements or historical attribution have been supplied beyond what this
+# repository already records.
+version: "v0.4"
+
+project:
+  name: "The General Divisor Theorem: exact period, count and density correction for a residue class coprime to a modulus"
+  description: >-
+    For positive integers N and m and an integer a, let d = rad(gcd(m, N)),
+    R = rad(N)/d and T = mR, and let S(L) be the set of integers 1 ≤ n ≤ L with
+    n ≡ a (mod m) and gcd(n, N) = 1. This Lean 4 / Mathlib formalization proves
+    an exact dichotomy. If gcd(a, d) > 1, S(L) is empty for every L. If
+    gcd(a, d) = 1, then T is a period of the indicator of
+    {n : n ≡ a (mod m), gcd(n, N) = 1} on the natural numbers, every positive
+    period is a multiple of T (so T is the exact minimal period), every window of
+    T consecutive natural numbers contains exactly φ(R) such integers, and for
+    L = qT + s with 0 ≤ s < T one has |S(L)| = q·φ(R) + |S(s)|. Independently of
+    a, the identity φ(R)·N·φ(d) = d·R·φ(N) holds, which is the division-free form
+    of the statement that the exact per-period density φ(R)/(mR) exceeds the
+    naive independent-density prediction φ(N)/(Nm) by the factor d/φ(d). No
+    squarefreeness or divisibility hypothesis is placed on N or m. The
+    formalization follows Theorem 3 (§2.2) of the source paper. A further compared
+    theorem identifies the project's radical with Mathlib's standard radical. The
+    paper's specializations (Theorems 2, 1′ and 1) and the identity
+    T = lcm(m, rad N) are outside the compared statements.
+  # TODO: confirm the human author list for this formalization. "Dan Hawkley" is
+  # taken from the `Authors:` headers of GeneralDivisorTheorem/Basic.lean and
+  # Solution/GeneralDivisorTheorem.lean and from the git history.
+  authors:
+    - "Dan Hawkley"
+  license: "Apache-2.0"
+  # TODO: confirm the responsible maintainer(s).
+  responsible_maintainers:
+    - "Dan Hawkley"
+
+classification:
+  arxiv: ["math.NT"]
+  # 11N69: distribution of integers in special residue classes;
+  # 11A25: arithmetic functions (φ, radical); 11A07: congruences, residue systems.
+  msc2020: ["11N69", "11A25", "11A07"]
+
+sources:
+  - title: "The General Divisor Theorem: Exact Density Correction under Residue Conditioning (Draft v3.3), Theorem 3"
+    # TODO: confirm the bibliographic author name to record. The PDF's byline is
+    # "thinkthoughts" (a GitHub handle).
+    authors:
+      - "thinkthoughts"
+    type: "paper"
+    # TODO: choose one stable, versioned location. The repository README cites
+    # https://antiviolence.ai/gdt.pdf and General_Divisor_Theorem/README.md cites
+    # https://goodmath.app/divisor.pdf; confirm that both serve the same Draft v3.3
+    # as the committed copy.
+    location: "General_Divisor_Theorem/divisor.pdf (committed copy of Draft v3.3); also cited at https://antiviolence.ai/gdt.pdf"
+    relationship: "formalizes"
+    note: >-
+      Unpublished draft. The compared Lean statements formalize the dichotomy,
+      exact minimal period, per-period count, exact count decomposition and the
+      ratio step of Theorem 3 (§2.2), with the partial-period term R(s) taken in
+      the interval-from-1 form defined in §3.4. Novelty is unknown. A literature
+      audit (docs/PALOMAR_LITERATURE.md, 2026-11-05) found the components to be
+      classical or short CRT consequences of classical facts (for m ∣ N the
+      dichotomy and count are Tóth's Lemma 2.1, attributed to Apostol Th. 5.32;
+      the correction identity matches φ(mn) = φ(m)φ(n)·g/φ(g)). Within its stated
+      scope it located no explicit statement of the unified theorem or of the
+      minimal period T = m·rad(N)/rad(gcd(m, N)); no priority is claimed.
+      TODO: record author_endorsement once the relationship between the source
+      author and the formalizer is confirmed.
+    license: "unknown"
+  - title: "An Introduction to the Theory of Numbers"
+    authors:
+      - "G. H. Hardy"
+      - "E. M. Wright"
+    type: "book"
+    location: "Oxford University Press"
+    relationship: "background"
+    note: "Cited by the source paper for the Chinese Remainder Theorem, Euler's totient function and its multiplicativity."
+  - title: "Proofs, generalizations and analogs of Menon's identity: a survey (Lemma 2.1)"
+    authors:
+      - "László Tóth"
+    type: "paper"
+    id: "doi:10.2478/ausm-2023-0009"
+    location: "Acta Univ. Sapientiae, Mathematica 15 (2023), no. 1, 142–197; arXiv:2110.07271"
+    relationship: "background"
+    note: "Lemma 2.1 states the dichotomy and the count φ(n)/φ(d) of reduced residues mod n in a class mod d, for d ∣ n: the case m ∣ N of GDT's dichotomy and count. Tóth calls it well known and cites Apostol, Th. 5.32."
+  - title: "On the Number of Subsets Relatively Prime to an Integer (Lemma 1)"
+    authors:
+      - "Mohamed Ayad"
+      - "Omar Kihel"
+    type: "paper"
+    location: "Journal of Integer Sequences 11 (2008), Article 08.5.5"
+    relationship: "background"
+    note: "Counts terms of an arithmetic progression divisible by d, with a gcd dichotomy: the inclusion–exclusion route to exact counts in progressions."
+  - title: "On differences between consecutive numbers coprime to primorials (Lemma 1.3)"
+    authors:
+      - "Mario Ziller"
+    type: "paper"
+    id: "arXiv:2007.01808"
+    relationship: "background"
+    note: "States that the smallest period of the integers coprime to the primorial p_k# is p_k#: GDT's minimal period in the case m = 1, N squarefree."
+
+related_formalizations:
+  - id: "https://github.com/pCwOrM/general-divisor-theorem"
+    relationship: "independent"
+    note: >-
+      Independent standalone GDT formalization by Volkan Dağlı (@pCwOrM), as
+      described in this repository's README (Zenodo DOI 10.5281/zenodo.23316070
+      per the README). TODO: confirm the DOI and pin a revision if a comparison
+      is to be claimed.
+  - id: "https://github.com/thinkthoughts/gap-lean4-port-gdt"
+    relationship: "other"
+    note: >-
+      Later integration of the same GDT specification with the modular-residue
+      machinery of Volkan Dağlı's gap-lean4-port, as described in the README.
+      It is a separate development and supplies none of the proofs compared here.
+  - id: "https://github.com/AxiomMath/ZetaZeros"
+    relationship: "other"
+    note: >-
+      Repository scaffolding origin. The first two commits of this repository's
+      history (2026-09-02, Kenny Lau) are the ZetaZeros Challenge/Solution/
+      Comparator template; no ZetaZeros source remains and no GDT mathematics
+      comes from it. TODO: confirm the upstream repository identifier.
+
+status:
+  scope: >-
+    Formalized and compared (Challenge.GeneralDivisorTheorem against
+    Solution.GeneralDivisorTheorem): gdt_empty (inadmissible residues give an
+    empty S(L) for every L); gdt_periodic (T = mR is a period on ℕ);
+    gdt_minimal_period (every positive period on ℕ is divisible by T);
+    gdt_count_per_period (every window [b, b + T) contains exactly φ(R)
+    accepted values); gdt_density (|S(qT + s)| = q·φ(R) + |S(s)| for s < T);
+    gdt_correction_factor (φ(R)·N·φ(d) = d·R·φ(N) for all positive N, m); and
+    general_divisor_theorem, a conjunction of the empty case, periodicity,
+    minimality, the per-window count and the correction identity; and
+    rad_eq_radical (GDT.rad n = UniqueFactorizationMonoid.radical n for every
+    n : ℕ), which ties the project radical to Mathlib's standard radical. Outside the
+    compared statements: the identity T = lcm(m, rad N); the correction factor
+    as a named quantity C(N, m), as a limit of |S(L)| against φ(N)L/(Nm), or in
+    its product form ∏_{p | gcd(m,N)} p/(p−1); the exponent-blindness lemma in
+    the paper's stated form; the bound 0 ≤ R(s) ≤ ⌈s/m⌉; the specializations
+    Theorem 2, Theorem 1′ and Theorem 1, Corollaries 1–2; and the numerical
+    tables. These are recorded as possible future formalization work.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "GDT.Challenge.general_divisor_theorem"
+      file: "Challenge/GeneralDivisorTheorem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    # TODO: describe how the definitions and proofs in GeneralDivisorTheorem/Basic.lean
+    # and Solution/GeneralDivisorTheorem.lean were produced. The repository records
+    # only that "a ChatGPT-assisted implementation roadmap developed with Dan Hawkley"
+    # was shared with Volkan Dağlı (README); the tools, models and human role in writing
+    # this repository's proofs are not recorded. Replace method "other" with the
+    # accurate category (manual, copilot, agent or autonomous).
+    - method: "other"
+      models: []
+      framework: "TODO: n/a or framework name"
+      tool_setup: "TODO: tools, models and human role used to write the Lean proofs"
+      cost:
+        spend_usd: "not tracked"
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude agent session (Anthropic)"
+      tool_setup: >-
+        Palomar-readiness preparation on 2026-11-05 (tasks RPI-GDT-PALOMAR-001
+        and -002): copied the existing definitions verbatim into the Challenge
+        module with new docstrings; added comparator.json, this file,
+        docs/PALOMAR_READINESS.md and docs/PALOMAR_LITERATURE.md; upgraded Lean
+        and Mathlib from v4.34.0-rc2 to v4.35.0-rc2 (no source change required);
+        corrected the general_divisor_theorem docstring (wording approved by the
+        maintainer); added the compared theorem rad_eq_radical with a two-line
+        proof (statement and proof supplied in the maintainer's task brief); ran
+        the build, lake comparator (Lean kernel, NanoDa, con-ron), axiom,
+        import-closure and metadata checks recorded in docs/PALOMAR_READINESS.md;
+        and ran a web literature search. No existing theorem statement,
+        definition body or proof was changed.
+      cost:
+        wall_time: "one session"
+        spend_usd: "not tracked"
+        hardware: "cloud workspace"
+      prompting_notes: "Task briefs RPI-GDT-PALOMAR-001 and RPI-GDT-PALOMAR-002 (audit-first, minimal local patch, no push or submission)."
+  spend_usd: "not tracked"
+  notes: >-
+    Mathematical authorship (the source paper), formalization implementation
+    (the Lean development), AI assistance, kernel verification and independent
+    specification review are distinct. Kernel verification: Comparator accepted
+    the Solution against the Challenge with only propext, Quot.sound and
+    Classical.choice, and Lean's kernel, NanoDa and con-ron each accepted the
+    exported Solution under Lean v4.35.0-rc2 (see docs/PALOMAR_READINESS.md for
+    the exact commands, tool versions and limitations of that run). Kernel acceptance establishes that the Lean
+    statements are proved; the correspondence between those statements and the
+    paper's informal claims rests on the specification audit recorded in
+    docs/PALOMAR_READINESS.md, which is an AI-agent audit awaiting human review.
+
+fidelity:
+  divergences: >-
+    (1) The indicator and its periods are formalized on ℕ, including n = 0;
+    the paper leaves the domain implicit. (2) The correction factor appears as
+    the division-free identity φ(R)·N·φ(d) = d·R·φ(N), equivalent for positive
+    N, m to the paper's ratio (φ(R)/(mR)) / (φ(N)/(Nm)) = d/φ(d); it is
+    stated as an exact per-period identity, matching the paper's "Ratio" step.
+    (3) The paper's T_min = lcm(m, rad N) is represented only by its definition
+    T_min = mR. (4) general_divisor_theorem packages inadmissibility,
+    periodicity, minimality, per-period count and the correction identity; as
+    its docstring states, the exact total-count formula is compared separately
+    as gdt_density. (5) gdt_density is an exact count statement;
+    the name reflects the paper's section heading rather than an asymptotic
+    density. (6) R = rad(N)/d uses natural-number division, exact because
+    d ∣ rad N. GDT.rad is a project definition; rad_eq_radical proves it equal
+    to Mathlib's UniqueFactorizationMonoid.radical. (7) Hypotheses 0 < m in gdt_correction_factor, 0 < N in
+    gdt_empty and s < T in gdt_density are carried to match the paper and are
+    unused by the proofs.
+
+review:
+  # TODO: confirm. "unchecked" records that no independent human review of the
+  # specification has been completed. If the AI proof audits described in the
+  # paper's Appendix A, or the agent specification audit in
+  # docs/PALOMAR_READINESS.md, are to be recorded, use "agent-reviewed" and name
+  # the systems in `reviewers`.
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    An AI-agent specification audit comparing each compared Challenge
+    declaration with Theorem 3 of the source paper is recorded in
+    docs/PALOMAR_READINESS.md; it awaits human review. An AI-agent literature
+    audit is recorded in docs/PALOMAR_LITERATURE.md; it is also unreviewed.
+    The paper reports
+    AI-assisted proof audits and exhaustive bounded computational tests whose
+    artifacts live in thinkthoughts/mathematical-basis; they are outside this
+    repository and were not re-run here.
+
+alignment:
+  namespace: "GDT.Challenge"
+  statements:
+    - source: "Theorem 3 (§2.2), case gcd(a, d) > 1"
+      lean: "GDT.Challenge.gdt_empty"
+      module: "Challenge.GeneralDivisorTheorem"
+      status: "proved"
+      note: "¬ Admissible N m a, i.e. gcd(|a|, d) ≠ 1, which is gcd(a, d) > 1 since d ≥ 1."
+    - source: "Theorem 3 (§2.2), proof step 'Tmin is a period'"
+      lean: "GDT.Challenge.gdt_periodic"
+      module: "Challenge.GeneralDivisorTheorem"
+      status: "proved"
+      note: "Period of the indicator on ℕ."
+    - source: "Theorem 3 (§2.2), exact minimal period; proof step 'No smaller t is a period'"
+      lean: "GDT.Challenge.gdt_minimal_period"
+      module: "Challenge.GeneralDivisorTheorem"
+      status: "proved"
+      note: "Every positive period is a multiple of Tmin; with gdt_periodic and Tmin > 0 this gives exact minimality."
+    - source: "Theorem 3 (§2.2), exact count φ(R) per length-Tmin window"
+      lean: "GDT.Challenge.gdt_count_per_period"
+      module: "Challenge.GeneralDivisorTheorem"
+      status: "proved"
+      note: "Holds for every window Ico b (b + Tmin), as in the paper's proof."
+    - source: "Theorem 3 (§2.2), |S(L)| = qφ(R) + R(s) for L = qTmin + s, 0 ≤ s < Tmin; R(s) as defined in §3.4"
+      lean: "GDT.Challenge.gdt_density"
+      module: "Challenge.GeneralDivisorTheorem"
+      status: "proved"
+      note: "Exact count; R(s) is |S(s)|."
+    - source: "Theorem 3 (§2.2), C(N, m) = d/φ(d); proof step 'Ratio'"
+      lean: "GDT.Challenge.gdt_correction_factor"
+      module: "Challenge.GeneralDivisorTheorem"
+      status: "adapted"
+      note: "Division-free form φ(R)·N·φ(d) = d·R·φ(N); holds for every positive N, m without admissibility."
+    - source: "Theorem 3 (§2.2), packaged"
+      lean: "GDT.Challenge.general_divisor_theorem"
+      module: "Challenge.GeneralDivisorTheorem"
+      status: "partial"
+      note: "Conjunction of gdt_empty, gdt_periodic, gdt_minimal_period, gdt_count_per_period and gdt_correction_factor; the count decomposition gdt_density is compared separately, as the docstring states."
+    - source: "Definition of rad (paper §2.1: product of the distinct primes dividing k)"
+      lean: "GDT.Challenge.rad_eq_radical"
+      module: "Challenge.GeneralDivisorTheorem"
+      status: "proved"
+      note: "Identifies GDT.rad with Mathlib's UniqueFactorizationMonoid.radical on all of ℕ; supports specification fidelity of every statement that uses d, R or Tmin."
+
+acknowledgements: >-
+  Mathlib and its dependencies (including Nat.radical_eq_prod_primeFactors);
+  Lean's lake comparator with the NanoDa and con-ron kernels; the AxiomMath
+  ZetaZeros Challenge/Solution/Comparator template from which this repository's
+  history begins (TODO: confirm wording).

@@ -8,6 +8,7 @@ module
 
 public import GeneralDivisorTheorem.Basic
 public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.RingTheory.Radical.NatInt
 
 /-!
 # General Divisor Theorem: Completed Solution
@@ -985,5 +986,10 @@ theorem general_divisor_theorem {N m L : ℕ} (hN : 0 < N) (hm : 0 < m) (a : ℤ
     · intro b
       exact gdt_count_per_period hN hm h b
   · exact gdt_correction_factor hN hm
+
+theorem rad_eq_radical (n : ℕ) :
+    GDT.rad n = UniqueFactorizationMonoid.radical n := by
+  rw [Nat.radical_eq_prod_primeFactors]
+  rfl
 
 end GDT.Challenge

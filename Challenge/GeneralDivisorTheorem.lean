@@ -6,14 +6,77 @@ Residue Conditioning", Draft v3.3, Theorem 3 (§2.2).
 -/
 module
 
-public import GeneralDivisorTheorem.Basic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.RingTheory.Radical.NatInt
 
 /-! # The General Divisor Theorem (Theorem 3)
 
 Exact density correction for integers in a fixed residue class mod `m` that are also
-coprime to `N`. Source: thinkthoughts, Draft v3.3, Theorem 3 (§2.2). -/
+coprime to `N`. Source: thinkthoughts, Draft v3.3, Theorem 3 (§2.2).
+
+## Self-contained statement surface
+
+This module imports Mathlib only. The definitions in namespace `GDT` below are verbatim
+copies of `GeneralDivisorTheorem/Basic.lean` (same names, same bodies, same imports),
+which the Solution imports. Comparator checks that every declaration used in the
+statements below is identical in the Solution environment, so any drift between the
+two copies makes mechanical verification fail. Only the docstrings are new. -/
 
 @[expose] public section
+
+namespace GDT
+
+/-- `rad n` is the radical of `n`: the product of the distinct primes dividing `n`.
+Conventions inherited from `Nat.primeFactors`: `rad 0 = 1` and `rad 1 = 1`. The theorems
+below only evaluate `rad` at positive arguments (`N` and `gcd m N` with `0 < N`, `0 < m`). -/
+def rad (n : ℕ) : ℕ := n.primeFactors.prod id
+
+/-- `d N m = rad (gcd m N)`: the product of the primes dividing both `m` and `N`
+(the paper's `d`). -/
+def d (N m : ℕ) : ℕ := rad (Nat.gcd m N)
+
+/-- `R N m = rad N / d N m`: the product of the primes dividing `N` but not `m`
+(the paper's `R`). This is natural-number division; it is exact because `d N m ∣ rad N`
+whenever `0 < N` (proved in the Solution as `d_mul_R_eq_rad`). -/
+def R (N m : ℕ) : ℕ := rad N / d N m
+
+/-- `Tmin N m = m * R N m`, the paper's `T_min = mR`. -/
+def Tmin (N m : ℕ) : ℕ := m * R N m
+
+/-- Admissibility of the residue `a`: `gcd(|a|, d) = 1`, i.e. the paper's condition
+`gcd(a, d) = 1` (the gcd of an integer with a natural number depends only on `|a|`).
+Its negation is the paper's `gcd(a, d) > 1`, since `d ≥ 1`. -/
+def Admissible (N m : ℕ) (a : ℤ) : Prop :=
+  Nat.gcd a.natAbs (d N m) = 1
+
+/-- `accepted N m a n`: the natural number `n` satisfies `n ≡ a (mod m)` (as integers)
+and `gcd(n, N) = 1`. This is the indicator `𝟙[n ≡ a (mod m), gcd(n, N) = 1]` of the
+paper, on the domain `n ∈ ℕ` (including `n = 0`). -/
+def accepted (N m : ℕ) (a : ℤ) (n : ℕ) : Prop :=
+  (n : ℤ) ≡ a [ZMOD (m : ℤ)] ∧ Nat.gcd n N = 1
+
+/-- Decidability of `accepted`, used to form the filtered finsets `S` and the
+window counts below. -/
+instance acceptedDecidable (N m : ℕ) (a : ℤ) :
+    DecidablePred (accepted N m a) := by
+  intro n
+  unfold accepted
+  apply instDecidableAnd
+
+/-- `S N L m a = {1 ≤ n ≤ L : n ≡ a (mod m), gcd(n, N) = 1}`, the paper's
+`S(N, L, m, a)`. -/
+def S (N L m : ℕ) (a : ℤ) : Finset ℕ :=
+  (Finset.Icc 1 L).filter (accepted N m a)
+
+/-- `t` is a period of the indicator `accepted N m a` on `ℕ`:
+`accepted (n + t) ↔ accepted n` for every `n : ℕ`. (`t = 0` is trivially a period;
+the minimality theorem quantifies over positive `t`.) -/
+def IsPeriod (N m : ℕ) (a : ℤ) (t : ℕ) : Prop :=
+  ∀ n : ℕ, accepted N m a (n + t) ↔ accepted N m a n
+
+end GDT
 
 namespace GDT.Challenge
 
@@ -66,7 +129,9 @@ theorem gdt_correction_factor {N m : ℕ} (hN : 0 < N) (hm : 0 < m) :
       d N m * R N m * Nat.totient N :=
   sorry
 
-/-- **`general_divisor_theorem`.** Theorem 3 packaged in full, for positive `N, m`. -/
+/-- **`general_divisor_theorem`.** Theorem 3: inadmissibility, periodicity, minimality,
+per-period count, and correction identity. The exact total-count formula is established
+separately by `gdt_density`. -/
 theorem general_divisor_theorem {N m L : ℕ} (hN : 0 < N) (hm : 0 < m) (a : ℤ) :
     (¬ Admissible N m a → S N L m a = ∅) ∧
     (Admissible N m a →
@@ -77,6 +142,14 @@ theorem general_divisor_theorem {N m L : ℕ} (hN : 0 < N) (hm : 0 < m) (a : ℤ
           Nat.totient (R N m))) ∧
     Nat.totient (R N m) * N * Nat.totient (d N m) =
       d N m * R N m * Nat.totient N :=
+  sorry
+
+/-- **`rad_eq_radical`.** The project radical `GDT.rad` agrees with Mathlib's standard
+radical `UniqueFactorizationMonoid.radical` on every natural number, including `0`
+(both equal `1` there). This links the statements above to the standard notion; it
+leaves `GDT.rad` and every other definition unchanged. -/
+theorem rad_eq_radical (n : ℕ) :
+    GDT.rad n = UniqueFactorizationMonoid.radical n :=
   sorry
 
 end GDT.Challenge
