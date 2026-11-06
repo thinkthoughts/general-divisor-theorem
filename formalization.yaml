@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml v0.4 for the General Divisor Theorem formalization.
 #
-# Lines containing "TODO" record information that requires confirmation by the
-# responsible maintainer before any Palomar submission. They were left as markers
-# deliberately: no personal details, affiliations, ORCID identifiers, review
-# endorsements or historical attribution have been supplied beyond what the cited
-# evidence records. docs/PALOMAR_RELEASE_REVIEW.md §B and §D give the evidence
-# for every resolved and open item.
+# Authorship, maintainership and the AI-assistance description were confirmed by the
+# maintainer (task RPI-GDT-PALOMAR-004). Historical details that are genuinely
+# unrecorded (the specific AI models used for the original Lean work) are disclosed
+# as unknown below rather than filled in. No affiliations, ORCID identifiers,
+# endorsements or human reviews are claimed. docs/PALOMAR_RELEASE_REVIEW.md §B
+# gives the evidence.
 version: "v0.4"
 
 project:
@@ -28,18 +28,17 @@ project:
     formalization follows Theorem 3 (§2.2) of the source paper. A further compared
     theorem identifies the project's radical with Mathlib's standard radical. The
     paper's specializations (Theorems 2, 1′ and 1) and the identity
-    T = lcm(m, rad N) are outside the compared statements.
-  # TODO: confirm. Evidence for "Dan Hawkley": the `Authors:` headers of
-  # GeneralDivisorTheorem/Basic.lean and Solution/GeneralDivisorTheorem.lean; the
-  # commit history of the GDT files; and pCwOrM/general-divisor-theorem
-  # (README, CONTRIBUTORS.md @ 7303fbe0) crediting "the original Lean challenge"
-  # to Dan Hawkley / thinkthoughts. How much of the Lean text was AI-generated is
-  # unrecorded (see automation.methods[0]); Palomar lists only humans here.
+    T = lcm(m, rad N) are outside the compared statements. The result is an
+    exact, unified formulation of classical facts about reduced residues in
+    arithmetic progressions, with the minimal period made explicit. The
+    components are classical; no claim of mathematical priority is made.
+  # Confirmed by the maintainer. Consistent with the `Authors:` headers of
+  # GeneralDivisorTheorem/Basic.lean and Solution/GeneralDivisorTheorem.lean.
+  # AI assistance is credited in automation.methods, not here.
   authors:
     - "Dan Hawkley"
   license: "Apache-2.0"
-  # TODO: confirm. The repository owner is the GitHub account thinkthoughts; the
-  # GDT commits are authored as dan_hawkley / Dan Hawkley.
+  # Confirmed by the maintainer (GitHub account thinkthoughts).
   responsible_maintainers:
     - "Dan Hawkley"
 
@@ -51,21 +50,17 @@ classification:
 
 sources:
   - title: "The General Divisor Theorem: Exact Density Correction under Residue Conditioning (Draft v3.3), Theorem 3"
-    # TODO: confirm the name form to publish. The PDF byline is "thinkthoughts";
-    # pCwOrM/general-divisor-theorem cites the same Draft v3.3 with author
-    # "Dan Hawkley" (README BibTeX entry thinkthoughts2026gdt; CONTRIBUTORS.md:
-    # "Author of the General Divisor Theorem Monograph").
+    # Author confirmed by the maintainer: Dan Hawkley, published under the byline
+    # "thinkthoughts".
     authors:
-      - "thinkthoughts"
+      - "Dan Hawkley (published as thinkthoughts)"
     type: "paper"
-    # The committed copy is the stable identifier (sha256 below). It is
-    # byte-identical to gdt.pdf in pCwOrM/general-divisor-theorem @ 7303fbe0,
-    # which that repository cites as https://antiviolence.ai/gdt.pdf.
-    # TODO: choose the public URL to record (README: antiviolence.ai/gdt.pdf;
-    # General_Divisor_Theorem/README.md: goodmath.app/divisor.pdf). Neither URL
-    # could be fetched from the review environment.
+    # Version pin: the committed Draft v3.3 PDF is the authoritative copy, identified
+    # by its sha256. On 2026-11-06T04:52Z, https://antiviolence.ai/gdt.pdf (source
+    # pointer) and https://goodmath.app/divisor.pdf (mirror) both returned HTTP 200
+    # with exactly this sha256.
     id: "sha256:1d2e58ddaf9731f7a066ca9d0ec58bd8cf0c51633c0c03b7238ff69f60e5d671"
-    location: "General_Divisor_Theorem/divisor.pdf (committed copy of Draft v3.3); also cited at https://antiviolence.ai/gdt.pdf"
+    location: "https://antiviolence.ai/gdt.pdf (verified 2026-11-06 to match the committed copy General_Divisor_Theorem/divisor.pdf, Draft v3.3)"
     relationship: "formalizes"
     note: >-
       Unpublished draft. The compared Lean statements formalize the dichotomy,
@@ -77,10 +72,14 @@ sources:
       dichotomy and count are Tóth's Lemma 2.1, attributed to Apostol Th. 5.32;
       the correction identity matches φ(mn) = φ(m)φ(n)·g/φ(g)). Within its stated
       scope it located no explicit statement of the unified theorem or of the
-      minimal period T = m·rad(N)/rad(gcd(m, N)); no priority is claimed.
-      TODO: record author_endorsement once the relationship between the source
-      author and the formalizer is confirmed.
+      minimal period T = m·rad(N)/rad(gcd(m, N)). That is a statement about the
+      search, not evidence of novelty. Description: an exact, unified
+      formulation of classical facts about reduced residues in arithmetic
+      progressions, with the minimal period made explicit; the components are
+      classical; no claim of mathematical priority is made. The source author
+      and the formalizer are the same person (Dan Hawkley).
     license: "unknown"
+    author_endorsement: "participated"
   - title: "An Introduction to the Theory of Numbers"
     authors:
       - "G. H. Hardy"
@@ -104,7 +103,7 @@ sources:
     type: "paper"
     location: "Journal of Integer Sequences 11 (2008), Article 08.5.5"
     relationship: "background"
-    note: "Counts terms of an arithmetic progression divisible by d, with a gcd dichotomy: the inclusion–exclusion route to exact counts in progressions."
+    note: "Lemma 1 counts the terms of an arithmetic progression divisible by d (zero when the common difference shares a factor with d): the inclusion–exclusion building block for exact counts in progressions."
   - title: "On differences between consecutive numbers coprime to primorials (Lemma 1.3)"
     authors:
       - "Mario Ziller"
@@ -117,15 +116,13 @@ related_formalizations:
   - id: "https://github.com/pCwOrM/general-divisor-theorem"
     relationship: "other"
     note: >-
-      Separate GDT formalization led by Volkan Dağlı (@pCwOrM), observed at
-      revision 7303fbe0c7fa75189662439684e8b834ff068719. Zenodo: concept DOI
-      10.5281/zenodo.23316068, v3.0 DOI 10.5281/zenodo.23425590; this
-      repository's README cites 10.5281/zenodo.23316070, which that repository's
-      ZENODO_UPLOAD_GUIDE.md lists as the previous version. This README calls it
-      independent, while its CONTRIBUTORS.md credits Dan Hawkley with pull
-      requests #1 and #2 (discharging its axioms and adding density, limit and
-      correction files), so "other" is recorded. It supplies none of the proofs
-      compared here. TODO: confirm how the relationship should be described.
+      Related work: a later, separate GDT formalization led by Volkan Dağlı
+      (@pCwOrM), based on the GDT specification and observed at revision
+      7303fbe0c7fa75189662439684e8b834ff068719 (Zenodo concept DOI
+      10.5281/zenodo.23316068). Subsequent collaboration is documented there:
+      its CONTRIBUTORS.md credits Dan Hawkley with pull requests #1 and #2. This
+      repository's original GDT specification, definitions, statements and
+      proofs were developed separately; the two repositories share no compared proofs.
   - id: "https://github.com/thinkthoughts/gap-lean4-port-gdt"
     relationship: "other"
     note: >-
@@ -135,14 +132,15 @@ related_formalizations:
   - id: "https://github.com/AxiomMath/ZetaZeros"
     relationship: "other"
     note: >-
-      Repository scaffolding origin. The first two commits of this repository's
-      history (2026-09-02, Kenny Lau) are the ZetaZeros Challenge/Solution/
-      Comparator template; no ZetaZeros source remains and no GDT mathematics
-      comes from it. Verified: AxiomMath/ZetaZeros HEAD is
-      4bcaf70e544506c311d83a5a5b143a134b9fc5f7 with root commit
-      39771f686621cee227213eb7070ca1e2ab148f14, identical to this repository's
-      first two commits. The root file logo.svg was added in 39771f68 and is
-      retained, unreferenced.
+      Repository scaffolding origin only. The repository was initialized from
+      Axiom Math's ZetaZeros Challenge/Solution/Comparator template: its first
+      two commits (2026-09-02, Kenny Lau) are AxiomMath/ZetaZeros
+      39771f686621cee227213eb7070ca1e2ab148f14 and
+      4bcaf70e544506c311d83a5a5b143a134b9fc5f7 (verified identical). The GDT
+      definitions, statements and proofs were developed separately from the
+      template's mathematical content; no ZetaZeros source remains, the
+      template's logo.svg has been removed, and Axiom Math neither authored nor
+      endorsed GDT.
 
 status:
   scope: >-
@@ -175,22 +173,29 @@ status:
 
 automation:
   methods:
-    # TODO: describe how the definitions and proofs in GeneralDivisorTheorem/Basic.lean
-    # and Solution/GeneralDivisorTheorem.lean were produced. The repository records
-    # only that "a ChatGPT-assisted implementation roadmap developed with Dan Hawkley"
-    # was shared with Volkan Dağlı (README). The git history (ec66260) carries no
-    # AI co-author trailers or tool mentions, and the tools, models and human role in
-    # writing this repository's proofs are recorded nowhere. Replace method "other"
-    # with the accurate category (manual, copilot, agent or autonomous).
-    - method: "other"
+    # Original GDT development (maintainer's description). "copilot" is the
+    # closest permitted category for human-directed, AI-assisted work. Uncertainty:
+    # the historical record names no specific models or versions for this
+    # repository's Lean work, and whether individual steps ran in an agentic
+    # mode is unrecorded; models is therefore left empty rather than guessed.
+    - method: "copilot"
       models: []
-      framework: "TODO: n/a or framework name"
-      tool_setup: "TODO: tools, models and human role used to write the Lean proofs"
+      framework: "unrecorded"
+      tool_setup: >-
+        Human-directed, AI-assisted. The mathematical specification was developed
+        under Dan Hawkley's direction; AI tools assisted with Lean 4
+        implementation, proof construction, debugging and verification; the
+        resulting proofs were checked by Lean's kernel. Specific models are not
+        recorded in the repository history (the README mentions only a
+        ChatGPT-assisted implementation roadmap shared with Volkan Dağlı).
       cost:
+        wall_time: "not tracked"
         spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "not recorded"
     - method: "agent"
       models: ["claude-opus-5-5"]
-      framework: "Claude agent session (Anthropic)"
+      framework: "Claude Code (Anthropic)"
       tool_setup: >-
         Palomar-readiness preparation on 2026-11-05 (tasks RPI-GDT-PALOMAR-001
         and -002): copied the existing definitions verbatim into the Challenge
@@ -204,18 +209,26 @@ automation:
         import-closure and metadata checks recorded in docs/PALOMAR_READINESS.md;
         and ran a web literature search. Task RPI-GDT-PALOMAR-003 added the
         provenance and citation checks, docs/PALOMAR_RELEASE_REVIEW.md and a
-        verify.sh using `lake comparator --paranoid`. No existing theorem
-        statement, definition body or proof was changed.
+        verify.sh using `lake comparator --paranoid`. Task RPI-GDT-PALOMAR-004
+        applied the maintainer's metadata decisions, updated the README and
+        removed the template's logo.svg. No existing theorem statement,
+        definition body or proof was changed.
       cost:
         wall_time: "one session"
         spend_usd: "not tracked"
         hardware: "cloud workspace"
-      prompting_notes: "Task briefs RPI-GDT-PALOMAR-001, -002 and -003 (audit-first, minimal local patches, no push or submission)."
+      prompting_notes: "Task briefs RPI-GDT-PALOMAR-001 to -004 (audit-first, minimal local patches, no push or submission)."
   spend_usd: "not tracked"
   notes: >-
-    Mathematical authorship (the source paper), formalization implementation
-    (the Lean development), AI assistance, kernel verification and independent
-    specification review are distinct. Kernel verification: Comparator accepted
+    The General Divisor Theorem's mathematical specification was developed
+    under Dan Hawkley's direction. AI tools assisted with Lean 4
+    implementation, proof construction, debugging, and verification. The
+    resulting proofs were checked by Lean's kernel. Subsequent Palomar
+    preparation and specification audits were performed with Claude Code.
+    Mathematical authorship (the source paper, Dan Hawkley), formalization
+    implementation (the Lean development, Dan Hawkley with AI assistance), AI
+    assistance, kernel verification and independent specification review are
+    distinct. Kernel verification: Comparator accepted
     the Solution against the Challenge with only propext, Quot.sound and
     Classical.choice, and Lean's default and paranoid kernels, lean4lean,
     NanoDa, con-leche and con-ron each accepted the exported Solution under
@@ -223,7 +236,8 @@ automation:
     the exact commands, tool versions and limitations of that run). Kernel acceptance establishes that the Lean
     statements are proved; the correspondence between those statements and the
     paper's informal claims rests on the specification audit recorded in
-    docs/PALOMAR_READINESS.md, which is an AI-agent audit awaiting human review.
+    docs/PALOMAR_READINESS.md, which is an AI-agent audit; no independent human
+    review has taken place.
 
 fidelity:
   divergences: >-
@@ -245,24 +259,25 @@ fidelity:
     unused by the proofs.
 
 review:
-  # TODO: confirm. "unchecked" records that no independent human review of the
-  # specification has been completed. The paper's audit files
-  # (thinkthoughts/mathematical-basis @ e571a609, verification/general-divisor-theorem/)
-  # do not identify who or what performed the audits. If the AI proof audits described in the
-  # paper's Appendix A, or the agent specification audit in
-  # docs/PALOMAR_READINESS.md, are to be recorded, use "agent-reviewed" and name
-  # the systems in `reviewers`.
+  # "unchecked" per the maintainer's decision: no independent human peer review is
+  # claimed. The AI specification audits were performed by the same Claude Code
+  # agent that prepared this submission, so they are recorded in the notes rather
+  # than as an independent `agent-reviewed` status.
   status: "unchecked"
   reviewers: []
   notes: >-
-    An AI-agent specification audit comparing each compared Challenge
+    Kernel verification and specification review are separate. Kernel
+    verification: see automation.notes. Specification review: an AI-agent
+    (Claude Code, claude-opus-5-5) audit comparing each compared Challenge
     declaration with Theorem 3 of the source paper is recorded in
-    docs/PALOMAR_READINESS.md; it awaits human review. An AI-agent literature
-    audit is recorded in docs/PALOMAR_LITERATURE.md; it is also unreviewed.
-    The paper reports
-    AI-assisted proof audits and exhaustive bounded computational tests whose
-    artifacts live in thinkthoughts/mathematical-basis; they are outside this
-    repository and were not re-run here.
+    docs/PALOMAR_READINESS.md §3, and an AI-agent literature audit in
+    docs/PALOMAR_LITERATURE.md; both were performed by the agent that prepared
+    this submission, and neither is an independent or human review. The paper
+    (Appendix A) reports line-by-line proof audits against a frozen
+    specification and exhaustive bounded computational tests; their artifacts
+    live in thinkthoughts/mathematical-basis @ e571a609, do not identify who or
+    what performed the audits, and were not re-run here. No external review or
+    endorsement is claimed.
 
 alignment:
   namespace: "GDT.Challenge"

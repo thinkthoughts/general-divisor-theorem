@@ -1,23 +1,26 @@
 # Palomar Registry Readiness — General Divisor Theorem
 
 Tasks: RPI-GDT-PALOMAR-001 (audit and initial patch), RPI-GDT-PALOMAR-002 (toolchain
-upgrade, P1, P3, literature audit) and RPI-GDT-PALOMAR-003 (provenance, citations,
-`verify.sh`, release review). Prepared 2026-11-05 by an AI agent (Claude, model
+upgrade, P1, P3, literature audit) RPI-GDT-PALOMAR-003 (provenance, citations,
+`verify.sh`, release review) and RPI-GDT-PALOMAR-004 (maintainer metadata decisions).
+Prepared 2026-11-05 by an AI agent (Claude, model
 `claude-opus-5-5`) on the local branch `palomar-readiness`, based on `main` @
 `ec66260c98eff965bea79891ffbbc0d3229c6e93`. Nothing has been pushed or submitted.
 
-**Status: mechanically ready; awaiting maintainer decisions.** Every applicable
-mechanical check that can run locally passes under Lean/Mathlib v4.35.0-rc2 (§1, §6).
-The submission waits on the maintainer questions in `docs/PALOMAR_RELEASE_REVIEW.md` §D:
-10 open TODO markers in `formalization.yaml` (§5), human review of the specification
-audit (§3), and a judgement on research interest (E5).
+**Status: ready to push, awaiting the maintainer's authorization.** Every applicable
+mechanical check that can run locally passes under Lean/Mathlib v4.35.0-rc2 (§1, §6, §6c).
+The maintainer's decisions are applied (`docs/PALOMAR_RELEASE_REVIEW.md`, "Decisions
+applied"), and `formalization.yaml` has no TODO markers. Still open: the
+research-interest judgement (E5) and the maintainer's review of the hypothesis
+readings. No independent human review is claimed.
 
 ### Commits covered by this document
 
 | Commit | Content | Verification |
 |---|---|---|
 | `569a69dc5145b95c413396867783d849ece90f4e` | tasks 001 + 002: Lean changes, toolchain, `comparator.json`, metadata, readiness and literature docs | fresh clone of exactly this commit, no prior `.lake`: `lake exe cache get` exit 0, `lake build` exit 0 (1249 jobs), Palomar-style `lake comparator` exit 0 (con-ron 9532 declarations, NanoDa and Lean kernel accept) |
-| the task-003 commit (`docs: finalize GDT Palomar provenance and release review`) | documentation, `formalization.yaml` provenance, `verify.sh`; **no Lean source change** | full battery F1–F14 (§6b) on the working tree that became this commit; a fresh-clone run of the new SHA is listed in the publication checklist |
+| `d34d24aba112bd513f2a2ff00c888119731fe562` (`docs: finalize GDT Palomar provenance and release review`) | documentation, `formalization.yaml` provenance, `verify.sh`; **no Lean source change** | full battery F1–F14 (§6b); fresh clone of exactly this commit: `lake exe cache get` 0, `./verify.sh` 0 (all six checkers accept) |
+| the task-004 commit (`docs: complete GDT Palomar metadata and provenance`) | metadata decisions, READMEs, `logo.svg` removed; **no Lean source or build-input change** | battery G1–G9 (§6c) on the working tree that became this commit |
 
 The commit to submit is the newest one. Its Lean sources, `lakefile.toml`,
 `lake-manifest.json` and `lean-toolchain` are byte-identical to `569a69d`'s (check with
@@ -43,7 +46,7 @@ allowlist. `CONTRIBUTING.md` is the submitter-facing standard and served as the 
 
 Repository history: the first two commits (`39771f6`, `4bcaf70`, 2026-09-02, Kenny Lau) are
 the AxiomMath ZetaZeros Challenge/Solution/Comparator template, and no ZetaZeros source
-remains. This is recorded in `formalization.yaml` with a TODO on wording.
+remains. This is recorded in `formalization.yaml`; the template's `logo.svg` was removed in task 004.
 
 ## 1. Mechanical requirements
 
@@ -69,9 +72,9 @@ remains. This is recorded in `formalization.yaml` with a TODO on wording.
 | M18 | One root licence, unambiguous SPDX (§2.5) | PASS | `licensee`: `Apache-2.0`, confidence 100 (checked in task 001; `LICENSE` unchanged) |
 | M19 | `project.license` = detected SPDX (§2.5) | PASS | `Apache-2.0` |
 | M20 | `formalization.yaml` YAML shape and size (§3) | PASS | Palomar `load_formalization_metadata` (V10) |
-| M21 | Mechanically required metadata fields (§3.1–3.2) | PASS (shape) | result origin `source-based`, repository role `substantive-development`; 13 TODOs remain |
+| M21 | Mechanically required metadata fields (§3.1–3.2) | PASS | result origin `source-based`, repository role `substantive-development`; no TODOs |
 | M22 | arXiv / MSC2020 codes in Palomar's taxonomy snapshots (§3.1) | PASS | `math.NT`; `11N69`, `11A25`, `11A07` |
-| M23 | Authors and maintainers are humans (§3.1) | NOT YET TESTED (editorial) | `"Dan Hawkley"`, from source headers and git history; TODO to confirm |
+| M23 | Authors and maintainers are humans (§3.1) | PASS (maintainer-confirmed) | `"Dan Hawkley"` in both fields; AI is credited only in `automation.methods` |
 | M24 | Reproducible from a pinned 40-character commit (§2) | PASS for `569a69d` | V14. The task-003 commit changes no build input (see the table above) |
 | M25 | Write-access proof and authorisation declaration (§4) | NOT APPLICABLE locally | made at submission time |
 | M26 | Thin-wrapper fields (§6.5) | NOT APPLICABLE | the repository holds the substantive development |
@@ -164,7 +167,7 @@ kernel only, and `COMPARATOR_CONFIG` selects another config. Setting `COMPARATOR
 the old standalone-Comparator path. The only runtime requirement beyond the toolchain is
 `bwrap`, which `lake comparator` itself needs.
 
-## 5. Metadata open items (TODO markers in `formalization.yaml`)
+## 5. Metadata items (all resolved in task 004; history below)
 
 Task 003 resolved the following items from evidence: the ZetaZeros upstream identifier
 (AxiomMath/ZetaZeros @ `4bcaf70e`, root `39771f68`, both identical to this history), the
@@ -184,6 +187,12 @@ The numbered list below is the task-002 inventory, kept for history.
 11. `review.status` (currently `unchecked`; may become `agent-reviewed` if you adopt the AI audits as a review record; per the brief, `human-reviewed` / `peer-reviewed` are not used).
 12. Acknowledgement wording for the ZetaZeros template.
 13. The file-header explanation of the TODO convention (it can be removed once the other items are resolved).
+
+## 6c. Task-004 verification
+
+Recorded in the final report of task 004 and summarized in
+`docs/PALOMAR_RELEASE_REVIEW.md`. It reruns the §6b checks (G1–G9). The tree differs from
+`d34d24a` only in documentation, `formalization.yaml` and the deletion of `logo.svg`.
 
 ## 6b. Task-003 verification (working tree of the task-003 commit)
 

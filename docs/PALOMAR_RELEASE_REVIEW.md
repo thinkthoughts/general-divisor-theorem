@@ -1,8 +1,31 @@
 # Palomar Release Review — General Divisor Theorem
 
-Task RPI-GDT-PALOMAR-003, 2026-11-05. Prepared by an AI agent (Claude, model
-`claude-opus-5-5`) for the maintainer's release decision. This document records evidence
-and open questions. It makes no decision: publication is authorized separately.
+Tasks RPI-GDT-PALOMAR-003 (review) and -004 (maintainer decisions applied),
+2026-11-05. Prepared by an AI agent (Claude Code, model `claude-opus-5-5`) for the
+maintainer's release decision. Publication is authorized separately.
+
+## Decisions applied (task 004)
+
+| Q | Decision (maintainer) | Applied in |
+|---|---|---|
+| 1 | Formalization author: Dan Hawkley | `formalization.yaml` `project.authors` |
+| 2 | Responsible maintainer: Dan Hawkley | `project.responsible_maintainers` |
+| 3 | Paper author: Dan Hawkley, published as `thinkthoughts` | source `authors`, READMEs |
+| 4 | Version pin: the committed PDF and its hash; public pointer `https://antiviolence.ai/gdt.pdf` | verified 2026-11-06T04:52Z: HTTP 200, sha256 identical to the committed copy. goodmath.app mirror identical too |
+| 5 | Author endorsement | `participated`, since the source author and formalizer are the same person |
+| 6 | Human-directed, AI-assisted development | `automation.methods[0]`: `copilot` (closest permitted category). Models left empty because the record names none; uncertainty documented |
+| 7 | pCwOrM is related work, with collaboration documented, kept separate | `related_formalizations`, README (concept DOI `10.5281/zenodo.23316068`; outdated `…23316070` and the "independent" wording replaced) |
+| 8 | `review.status: unchecked` | kept; AI audits recorded separately in `review.notes`, distinct from kernel verification |
+| 9 | Remove `logo.svg` | removed; Axiom Math and Kenny Lau acknowledged for the template, with no implied authorship or endorsement |
+| 10 | Correct source links and verification instructions | `README.md`, `General_Divisor_Theorem/README.md` |
+| 11 | Novelty wording | the maintainer's text in the `project.description`, source note and README |
+| 12 | Notability risk | maintainer's decision at submission (unchanged) |
+| 13 | Authorization basis | to be declared at submission ("responsible author or maintainer", consistent with Q1–Q2) |
+| 14 | Hypothesis readings (§A points 1–5) | still recorded for the maintainer's review; no change requested |
+
+A correction made in task 004: earlier metadata said the paper "reports AI-assisted
+proof audits". The paper reports line-by-line audits and does not attribute them to an
+AI, so the metadata now says so.
 
 Branch `palomar-readiness`; base `ec66260c98eff965bea79891ffbbc0d3229c6e93` (`main`,
 unchanged). Fresh-clone-verified commit `569a69dc5145b95c413396867783d849ece90f4e`; the
@@ -82,9 +105,9 @@ Solution `Solution.GeneralDivisorTheorem`). For positive `N, m` and `a ∈ ℤ`:
 | Fact | Evidence |
 |---|---|
 | Repository history begins with the AxiomMath ZetaZeros template | AxiomMath/ZetaZeros HEAD `4bcaf70e544506c311d83a5a5b143a134b9fc5f7` and root `39771f686621cee227213eb7070ca1e2ab148f14` equal this repository's first two commits (Kenny Lau, 2026-09-02). Historical files carried "Copyright (c) 2026 Axiom Math" / "Authors: Kenny Lau" headers. No ZetaZeros source remains |
-| `logo.svg` comes from that template | added in `39771f68`; the template README linked it to axiommath.ai; it is unreferenced today |
+| `logo.svg` came from that template | added in `39771f68`; removed in task 004 |
 | Committed paper is Draft v3.3 | `General_Divisor_Theorem/divisor.pdf`, sha256 `1d2e58dd…5d671`, version line "Draft v3.3 — theorem-focused revision of Draft v3.2"; byline "thinkthoughts" |
-| The same file circulates as the antiviolence.ai copy | byte-identical to `gdt.pdf` in pCwOrM/general-divisor-theorem @ `7303fbe0`, which cites it as `https://antiviolence.ai/gdt.pdf`, Draft v3.3 |
+| The same file is the public copy | `https://antiviolence.ai/gdt.pdf` and `https://goodmath.app/divisor.pdf` both returned this sha256 on 2026-11-06; also byte-identical to `gdt.pdf` in pCwOrM/general-divisor-theorem @ `7303fbe0` |
 | Lean headers | `Basic.lean`, `Solution/…`: "Copyright (c) 2026 Dan Hawkley … Authors: Dan Hawkley"; Challenge: "Copyright (c) 2026 thinkthoughts" |
 | GDT commits | 100 commits as `dan_hawkley <consensusmechanics@gmail.com>` (web UI) and 7 as `Dan Hawkley <dan@triplettrustprotocol.net>`. Authorship of a commit is not evidence of mathematical authorship |
 | Third-party attribution | pCwOrM README: "The mathematical GDT specification and original Lean challenge were developed by Dan Hawkley / `thinkthoughts`"; BibTeX `thinkthoughts2026gdt` with author Dan Hawkley; CONTRIBUTORS.md credits Dan Hawkley with PRs #1 and #2 there |
@@ -93,10 +116,13 @@ Solution `Solution.GeneralDivisorTheorem`). For positive `N, m` and `a ∈ ℤ`:
 | Paper audits exist | thinkthoughts/mathematical-basis @ `e571a609`: `proof-audit.md`, `proof-audit-repaired.md`, `verification-results.md`, `theorem-specification.md`. They do not name who or what performed the audits |
 | Readiness work | tasks 001–003 by an AI agent (Claude Opus 5.5), recorded in `automation.methods[1]` |
 
-**Unconfirmed (maintainer answers required, §D)**: the formalization authors, the
-responsible maintainers, the name form for the paper's author, the public URL, author
-endorsement, how the original Lean proofs were produced, how to describe the pCwOrM
-relationship, the review status, and what to do with `logo.svg`.
+**Confirmed by the maintainer (task 004)**: the authorship, maintainership and
+paper-author name form, the AI-assistance description, the pCwOrM relationship, the
+review status and the removal of `logo.svg`.
+
+**Disclosed as unknown**: the specific AI models and versions used for the original
+Lean work, and whether individual steps ran agentically. The repository history
+records neither, so the metadata leaves them unfilled.
 
 The five roles stay distinct. **Mathematical authorship** is the paper (byline
 "thinkthoughts"). **Formalization** is the Lean development (headers: Dan Hawkley).
@@ -127,7 +153,7 @@ Full audit: `docs/PALOMAR_LITERATURE.md`.
   of classical facts with the minimal period made explicit. Notability under Palomar's
   editorial test remains the principal risk.
 
-## D. Outstanding maintainer questions
+## D. Maintainer questions (answered in task 004; kept for the record)
 
 1. **Who are the formalization authors (`project.authors`)?**
    *Why:* Palomar publishes this human-only field.
@@ -218,9 +244,11 @@ Full audit: `docs/PALOMAR_LITERATURE.md`.
 
 **1. Before pushing the reviewed commit**
 
-- [ ] Answer Q1–Q10. Edit `formalization.yaml` so that no `TODO` remains, and edit the
-  README and `logo.svg` as you decide.
-- [ ] Run `./verify.sh` and the metadata validators. Commit on `palomar-readiness`.
+- [x] Answer Q1–Q10. `formalization.yaml` has no `TODO`; the README is updated and
+  `logo.svg` removed (task 004).
+- [x] Run `./verify.sh` and the metadata validators, then commit on `palomar-readiness`
+  (task 004: `docs: complete GDT Palomar metadata and provenance`).
+- [ ] Review Q14 (hypothesis readings) and give explicit authorization to push.
 - [ ] Check `git diff 569a69d HEAD -- '*.lean' lakefile.toml lake-manifest.json lean-toolchain`
   is empty, or rerun the full battery if not.
 - [ ] Optional: run a fresh-clone check of the final SHA (`lake exe cache get && ./verify.sh`).

@@ -2,14 +2,21 @@
 
 Lean formalization and verification artifact for the General Divisor Theorem.
 
-The theorem studies integers satisfying a residue condition together with coprimality to a modulus, and gives an exact dichotomy, minimal period, count per period, density formula, and correction factor.
+The theorem studies integers satisfying a residue condition together with coprimality to a modulus, and gives an exact dichotomy, minimal period, count per period, exact count formula, and correction factor.
+
+For positive integers `N, m` and an integer `a`, write `d = rad(gcd(m, N))`, `R = rad(N)/d` and `T_min = mR`. If `gcd(a, d) > 1`, no `n` with `n ≡ a (mod m)` is coprime to `N`. If `gcd(a, d) = 1`, the indicator of `{n : n ≡ a (mod m), gcd(n, N) = 1}` has exact minimal period `T_min`, every window of length `T_min` contains exactly `φ(R)` such integers, and the exact density exceeds the naive independent prediction `φ(N)/(Nm)` by the factor `d/φ(d)`.
+
+This is an exact, unified formulation of classical facts about reduced residues in arithmetic progressions, with the minimal period made explicit. The components are classical; no claim of mathematical priority is made. See [`docs/PALOMAR_LITERATURE.md`](docs/PALOMAR_LITERATURE.md).
 
 ## Theorem Source
 
-The mathematical source is kept separately from the Lean library in:
+The mathematical source is the paper *The General Divisor Theorem: Exact Density Correction under Residue Conditioning*, Draft v3.3, by Dan Hawkley (published as `thinkthoughts`). Its Theorem 3 (§2.2) is the formalized result.
 
-* `General_Divisor_Theorem/divisor.pdf`
-* `General_Divisor_Theorem/README.md`
+* Version-pinned copy in this repository: [`General_Divisor_Theorem/divisor.pdf`](General_Divisor_Theorem/divisor.pdf)
+  (sha256 `1d2e58ddaf9731f7a066ca9d0ec58bd8cf0c51633c0c03b7238ff69f60e5d671`)
+* Public copy: https://antiviolence.ai/gdt.pdf (the same file; checked against the hash on 2026-11-06)
+
+The repository copy is authoritative for this release.
 
 ## Lean Formalization
 
@@ -26,6 +33,8 @@ Build the formalization with:
 ```text
 lake build
 ```
+
+The project uses Lean `v4.35.0-rc2` and Mathlib `v4.35.0-rc2` (see `lean-toolchain` and `lake-manifest.json`).
 
 ## Repository Structure
 
@@ -55,7 +64,7 @@ They import the corresponding Lean modules and are intentionally retained as par
 
 ## Formal Challenge
 
-The repository contains a seven-theorem Challenge/Solution pair.
+The repository contains an eight-theorem Challenge/Solution pair.
 
 Challenge:
 
@@ -69,25 +78,28 @@ Solution:
 Solution/GeneralDivisorTheorem.lean
 ```
 
-The Challenge contains the theorem statements with `sorry` proof placeholders.
+The Challenge imports Mathlib only. It restates the definitions of `GeneralDivisorTheorem/Basic.lean` verbatim, with docstrings, and gives the theorem statements with `sorry` proof placeholders. Comparator checks that the Challenge's definitions are identical to the Solution's.
 
-The Solution proves the same seven statements with no `sorry`:
+The Solution proves the same eight statements with no `sorry`:
 
-1. `gdt_empty`
-2. `gdt_periodic`
-3. `gdt_minimal_period`
-4. `gdt_count_per_period`
-5. `gdt_density`
-6. `gdt_correction_factor`
-7. `general_divisor_theorem`
+1. `gdt_empty`: inadmissible residues give an empty set
+2. `gdt_periodic`: `T_min` is a period
+3. `gdt_minimal_period`: every positive period is a multiple of `T_min`
+4. `gdt_count_per_period`: every window of length `T_min` holds exactly `φ(R)` values
+5. `gdt_density`: exact count `|S(q·T_min + s)| = q·φ(R) + |S(s)|`
+6. `gdt_correction_factor`: `φ(R)·N·φ(d) = d·R·φ(N)`
+7. `general_divisor_theorem`: Theorem 3 packaged (inadmissibility, periodicity, minimality, per-period count, correction identity)
+8. `rad_eq_radical`: the project's `rad` equals Mathlib's `UniqueFactorizationMonoid.radical`
 
 ## Comparator Verification
 
-The comparator specification is:
+The Palomar comparator specification is:
 
 ```text
-Comparator/general_divisor_theorem.json
+comparator.json
 ```
+
+`Comparator/general_divisor_theorem.json` is the earlier seven-theorem configuration, kept for reference.
 
 The repository provides a one-command verification entry point:
 
@@ -95,14 +107,11 @@ The repository provides a one-command verification entry point:
 ./verify.sh
 ```
 
-The script builds the project, checks the Challenge and completed Solution, and runs Lean Comparator.
-
-Comparator exports the Challenge and Solution declarations and checks the completed Solution with Lean's default kernel.
+The script builds the project and the Challenge/Solution pair, then runs `lake comparator --config comparator.json --paranoid`. `lake comparator` ships with Lean 4.35. It needs `bubblewrap` (`bwrap`) for its sandbox. With `--paranoid`, the solution is replayed through Lean's kernel and every checker bundled with Lean (Lean paranoid, lean4lean, nanoda, con-leche, con-ron).
 
 A successful verification concludes with:
 
 ```text
-Running Lean default kernel on solution.
 Lean default kernel accepts the solution
 Your solution is okay!
 ```
@@ -113,37 +122,30 @@ The permitted axioms are:
 * `Quot.sound`
 * `Classical.choice`
 
-Comparator verification requires compatible `comparator`, `lean4export`, and `landrun` binaries.
-
-`verify.sh` accepts their locations through:
-
-```text
-COMPARATOR_BIN
-COMPARATOR_LEAN4EXPORT
-COMPARATOR_LANDRUN
-```
-
-and otherwise uses the default local paths specified in the script.
+Options: `VERIFY_PARANOID=0` uses Lean's default kernel only. `COMPARATOR_CONFIG=<file>` selects another configuration. Setting `COMPARATOR_BIN` (with `COMPARATOR_LANDRUN` and `COMPARATOR_LEAN4EXPORT`) uses the older standalone Comparator.
 
 ## Dependencies
 
-The project uses Mathlib with the Lean toolchain specified by the repository.
-
-Comparator verification additionally uses:
-
-* Lean Comparator
-* `lean4export`
-* `landrun`
+The project uses Mathlib with the Lean toolchain specified by the repository. Comparator verification uses the `lake comparator` bundled with that toolchain and requires `bubblewrap`.
 
 ## Verification Status
 
-The General Divisor Theorem Lean library and completed Solution build successfully.
+The General Divisor Theorem Lean library and completed Solution build successfully under Lean `v4.35.0-rc2`.
 
-The seven-statement Challenge intentionally contains `sorry` proof placeholders. The corresponding Solution contains completed proofs for all seven statements.
+The eight-statement Challenge intentionally contains `sorry` proof placeholders. The corresponding Solution contains completed proofs for all eight statements.
 
-The full Challenge/Solution pair has passed Comparator verification, and the completed Solution has been accepted by Lean's default kernel.
+`lake comparator --paranoid` accepts the pair. Each theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. Lean's default and paranoid kernels, lean4lean, nanoda, con-leche and con-ron all accept the solution. Details are in [`docs/PALOMAR_READINESS.md`](docs/PALOMAR_READINESS.md).
 
-The verification pipeline has also been run successfully from a fresh repository clone.
+Kernel verification establishes that the Lean statements are proved. The match between those statements and the paper was audited by an AI agent ([`docs/PALOMAR_READINESS.md`](docs/PALOMAR_READINESS.md) §3); no independent human review has been performed.
+
+## Authorship and Provenance
+
+* Mathematical specification and paper: Dan Hawkley (`thinkthoughts`).
+* Lean formalization and maintenance: Dan Hawkley.
+* AI assistance: the specification was developed under Dan Hawkley's direction, and AI tools assisted with Lean 4 implementation, proof construction, debugging, and verification. The resulting proofs were checked by Lean's kernel. Subsequent Palomar preparation and specification audits were performed with Claude Code.
+* Repository template: the repository was initialized from Axiom Math's [ZetaZeros](https://github.com/AxiomMath/ZetaZeros) Challenge/Solution/Comparator template by Kenny Lau (its two commits begin this history). The GDT definitions, statements, and proofs were developed separately from that template's mathematical content. Axiom Math did not author or endorse this work.
+
+Structured metadata is in [`formalization.yaml`](formalization.yaml).
 
 ## Related Formalizations and Collaboration
 
@@ -165,19 +167,21 @@ Its leading specification remains the GDT mathematical source:
 
 https://antiviolence.ai/gdt.pdf
 
-### Independent pCwOrM formalization
+### Related pCwOrM formalization
 
 The GAP integration work led to a cross-repository collaboration with Volkan Dağlı ([@pCwOrM](https://github.com/pCwOrM)).
 
-A ChatGPT-assisted implementation roadmap developed with Dan Hawkley was shared with Volkan, who subsequently produced an independent standalone GDT formalization:
+A ChatGPT-assisted implementation roadmap developed with Dan Hawkley was shared with Volkan. Volkan then led a separate GDT formalization based on the GDT specification:
 
 https://github.com/pCwOrM/general-divisor-theorem
 
-Zenodo DOI:
+Zenodo concept DOI (resolves to the latest version):
 
-https://doi.org/10.5281/zenodo.23316070
+https://doi.org/10.5281/zenodo.23316068
 
-Volkan's repository also includes `VolkanBridge.lean`, which connects his GDT API with the prime-support specification used in the GAP integration work.
+The collaboration continued there. That repository's `CONTRIBUTORS.md` credits Dan Hawkley with pull requests #1 and #2. Volkan's repository also includes `VolkanBridge.lean`, which connects his GDT API with the prime-support specification used in the GAP integration work.
+
+The original GDT specification and the Lean development in this repository came first and were developed separately. The two repositories share no compared proofs.
 
 Together, the repositories provide complementary verification paths:
 
@@ -199,7 +203,11 @@ VolkanBridge
 pCwOrM/general-divisor-theorem
 ```
 
-The projects are related but intentionally remain distinct: this repository preserves the standalone theorem artifact, while the GAP fork and pCwOrM repository provide integration and independent cross-repository validation.
+The projects are related but intentionally remain distinct: this repository preserves the standalone theorem artifact, while the GAP fork and the pCwOrM repository provide integration and cross-repository validation.
+
+## License
+
+Apache-2.0. See [`LICENSE`](LICENSE).
 
 ## Release
 
@@ -211,4 +219,4 @@ v1.0.0
 
 It records the initial standalone formalization and verified Challenge/Solution artifact for the General Divisor Theorem.
 
-Later cross-repository integrations and independent formalizations are documented above; `v1.0.0` remains the reference release for the original standalone verified artifact.
+Later cross-repository integrations and related formalizations are documented above. `v1.0.0` remains the reference release for the original seven-theorem artifact. The Palomar-preparation branch adds the Lean 4.35 toolchain, the Mathlib-only Challenge, the eighth theorem `rad_eq_radical`, and the metadata.
