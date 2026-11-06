@@ -1,15 +1,27 @@
 # Palomar Registry Readiness — General Divisor Theorem
 
-Tasks: RPI-GDT-PALOMAR-001 (audit and initial patch) and RPI-GDT-PALOMAR-002 (toolchain
-upgrade, P1, P3, literature audit). Prepared 2026-11-05 by an AI agent (Claude, model
+Tasks: RPI-GDT-PALOMAR-001 (audit and initial patch), RPI-GDT-PALOMAR-002 (toolchain
+upgrade, P1, P3, literature audit) and RPI-GDT-PALOMAR-003 (provenance, citations,
+`verify.sh`, release review). Prepared 2026-11-05 by an AI agent (Claude, model
 `claude-opus-5-5`) on the local branch `palomar-readiness`, based on `main` @
 `ec66260c98eff965bea79891ffbbc0d3229c6e93`. Nothing has been pushed or submitted.
 
-**Status: READY FOR HUMAN REVIEW.** Every applicable mechanical check that can run
-locally passes under Lean/Mathlib v4.35.0-rc2 (§1, §6). The submission itself waits on
-human decisions: 13 TODO markers in `formalization.yaml` (§5), human review of the
-specification audit (§3), and a judgement on research interest informed by
-`docs/PALOMAR_LITERATURE.md` (§2, E5).
+**Status: mechanically ready; awaiting maintainer decisions.** Every applicable
+mechanical check that can run locally passes under Lean/Mathlib v4.35.0-rc2 (§1, §6).
+The submission waits on the maintainer questions in `docs/PALOMAR_RELEASE_REVIEW.md` §D:
+10 open TODO markers in `formalization.yaml` (§5), human review of the specification
+audit (§3), and a judgement on research interest (E5).
+
+### Commits covered by this document
+
+| Commit | Content | Verification |
+|---|---|---|
+| `569a69dc5145b95c413396867783d849ece90f4e` | tasks 001 + 002: Lean changes, toolchain, `comparator.json`, metadata, readiness and literature docs | fresh clone of exactly this commit, no prior `.lake`: `lake exe cache get` exit 0, `lake build` exit 0 (1249 jobs), Palomar-style `lake comparator` exit 0 (con-ron 9532 declarations, NanoDa and Lean kernel accept) |
+| the task-003 commit (`docs: finalize GDT Palomar provenance and release review`) | documentation, `formalization.yaml` provenance, `verify.sh`; **no Lean source change** | full battery F1–F14 (§6b) on the working tree that became this commit; a fresh-clone run of the new SHA is listed in the publication checklist |
+
+The commit to submit is the newest one. Its Lean sources, `lakefile.toml`,
+`lake-manifest.json` and `lean-toolchain` are byte-identical to `569a69d`'s (check with
+`git diff 569a69d HEAD -- '*.lean' lakefile.toml lake-manifest.json lean-toolchain`).
 
 ## 0. Baseline and references
 
@@ -60,7 +72,7 @@ remains. This is recorded in `formalization.yaml` with a TODO on wording.
 | M21 | Mechanically required metadata fields (§3.1–3.2) | PASS (shape) | result origin `source-based`, repository role `substantive-development`; 13 TODOs remain |
 | M22 | arXiv / MSC2020 codes in Palomar's taxonomy snapshots (§3.1) | PASS | `math.NT`; `11N69`, `11A25`, `11A07` |
 | M23 | Authors and maintainers are humans (§3.1) | NOT YET TESTED (editorial) | `"Dan Hawkley"`, from source headers and git history; TODO to confirm |
-| M24 | Reproducible from a pinned 40-character commit (§2) | see the final report | fresh-clone rebuild of the local commit (V14) |
+| M24 | Reproducible from a pinned 40-character commit (§2) | PASS for `569a69d` | V14. The task-003 commit changes no build input (see the table above) |
 | M25 | Write-access proof and authorisation declaration (§4) | NOT APPLICABLE locally | made at submission time |
 | M26 | Thin-wrapper fields (§6.5) | NOT APPLICABLE | the repository holds the substantive development |
 | M27 | Verso rendering (§8) | NOT YET TESTED | registry-side. Palomar's Verso release `v4.35.0-rc2` resolves to `9f8096e40b31715b1d8d5997f15a0bd832f7e37d` (V12) |
@@ -144,11 +156,22 @@ remainder bound `R(s) ≤ ⌈s/m⌉`. All are disclosed in `formalization.yaml`.
 same three files as in the task-001 trial, copied from it. **No Lean source change was
 required.**
 
-Follow-up: `verify.sh` still targets the standalone Comparator (`COMPARATOR_BIN`), which
-was merged into core in v4.35.0. It is left untouched, and the Palomar-equivalent check
-is `lake comparator` (V3). Replacing `verify.sh` is a maintainer choice.
+`verify.sh` (task 003) now runs `lake build`, `lake build Challenge Solution` and
+`lake comparator --config comparator.json --paranoid`. With `--paranoid` the solution is
+replayed through every checker bundled with Lean (Lean paranoid, lean4lean, nanoda,
+con-leche, con-ron) as well as the default kernel. `VERIFY_PARANOID=0` gives the default
+kernel only, and `COMPARATOR_CONFIG` selects another config. Setting `COMPARATOR_BIN` keeps
+the old standalone-Comparator path. The only runtime requirement beyond the toolchain is
+`bwrap`, which `lake comparator` itself needs.
 
 ## 5. Metadata open items (TODO markers in `formalization.yaml`)
+
+Task 003 resolved the following items from evidence: the ZetaZeros upstream identifier
+(AxiomMath/ZetaZeros @ `4bcaf70e`, root `39771f68`, both identical to this history), the
+acknowledgement wording, and the pCwOrM DOIs and revision. A stable identifier was added
+for the source paper (sha256 `1d2e58dd…`, byte-identical to pCwOrM's `gdt.pdf`). Ten
+questions remain open, and `docs/PALOMAR_RELEASE_REVIEW.md` §D gives the evidence for each.
+The numbered list below is the task-002 inventory, kept for history.
 
 1. `project.authors`: confirm "Dan Hawkley".
 2. `project.responsible_maintainers`: confirm.
@@ -162,7 +185,29 @@ is `lake comparator` (V3). Replacing `verify.sh` is a maintainer choice.
 12. Acknowledgement wording for the ZetaZeros template.
 13. The file-header explanation of the TODO convention (it can be removed once the other items are resolved).
 
-## 6. Verification log (Lean v4.35.0-rc2, 2026-11-05)
+## 6b. Task-003 verification (working tree of the task-003 commit)
+
+| ID | Command | Exit | Result |
+|---|---|---|---|
+| F1 | `lake build` | 0 | 1249 jobs |
+| F2 | `lake build Challenge Solution` | 0 | 1492 jobs; 8 `sorry` warnings, all in the Challenge |
+| F3 | template `verify-comparator.sh` (Palomar-style config with nanoda + con-ron) | 0 | nanoda, con-ron, Lean kernel accept |
+| F4 | `lake comparator --config comparator.json --paranoid` (also run through `./verify.sh`) | 0 | Lean paranoid, lean4lean (9533 decls), nanoda, con-leche (9532), con-ron (9532), Lean default kernel: all accept |
+| F5 | `#print axioms` × 8 | 0 | each `[propext, Classical.choice, Quot.sound]` |
+| F6 | Challenge import closure | 0 | 2,973 modules, `non-allowed modules: #[]` |
+| F7 | Palomar `inspect_lean_sources` | 0 | 6 files, 0 issues |
+| F8 | jsonschema v0.4 + dispatcher; Palomar metadata, provenance, comparator loaders | 0 | all pass; 11 TODO lines (1 explanatory header + 10 open questions) |
+| F9 | template `validate-formalization.rb` | 0 | no TEMPLATE values |
+| F10 | the 7 original statements/proofs vs `ec66260` | 0 | all IDENTICAL |
+| F11 | Challenge definitions vs `Basic.lean` (docstrings removed) | 0 | 9/9 IDENTICAL, no extra definitions |
+| F12 | Palomar `supported_toolchain` + Mathlib toolchain | 0 | `v4.35.0-rc2` both |
+| F13 | no `sorry`/`native_decide`/`axiom`/`opaque`/`extern`/`implemented_by` in Solution or Basic | 0 | none |
+| F14 | sanity examples | 0 | paper examples reproduce |
+
+Environment limitation: everything ran locally in a cloud workspace. Palomar's own
+verifier, run on a pushed commit, has not run.
+
+## 6. Verification log (Lean v4.35.0-rc2, 2026-11-05, task 002)
 
 Tools: Lean `4.35.0-rc2` (commit `11acb17ec6b07a8f9e9173e6845197929540936b`); Lake
 `5.0.0-src+11acb17`. Toolchain-bundled `leanexport` reports lean4export `3.1.0`, and
@@ -187,7 +232,7 @@ Tools: Lean `4.35.0-rc2` (commit `11acb17ec6b07a8f9e9173e6845197929540936b`); La
 | V11 | source grep for `sorry`/`native_decide`/`axiom`/`opaque`/`extern`/`implemented_by` (Solution, Basic) | 1 (no match) | none |
 | V12 | Palomar `supported_toolchain`, `toolchain_release_tag`, `resolve_release_commit` (lean4export, Verso) | 0 | supported; releases resolve; control `v4.34.0-rc2` rejected |
 | V13 | scripted comparison of the 7 statements (Challenge) and proofs (Solution) against `ec66260` | 0 | all IDENTICAL |
-| V14 | fresh clone of the local commit: `lake exe cache get`, `lake build`, `lake comparator` | see final report | run after committing |
+| V14 | fresh clone of `569a69dc5145b95c413396867783d849ece90f4e`: `lake exe cache get`, `lake build`, template `verify-comparator.sh` | 0, 0, 0 | 1249 jobs; con-ron accepted 9532 declarations; nanoda and Lean kernel accept; "Your solution is okay!" |
 
 Limits: everything above ran locally, so none of it substitutes for Palomar's verifier
 on a pushed commit. The scratch Lean files and logs live outside the repository.

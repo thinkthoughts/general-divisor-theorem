@@ -4,8 +4,9 @@
 # Lines containing "TODO" record information that requires confirmation by the
 # responsible maintainer before any Palomar submission. They were left as markers
 # deliberately: no personal details, affiliations, ORCID identifiers, review
-# endorsements or historical attribution have been supplied beyond what this
-# repository already records.
+# endorsements or historical attribution have been supplied beyond what the cited
+# evidence records. docs/PALOMAR_RELEASE_REVIEW.md §B and §D give the evidence
+# for every resolved and open item.
 version: "v0.4"
 
 project:
@@ -28,13 +29,17 @@ project:
     theorem identifies the project's radical with Mathlib's standard radical. The
     paper's specializations (Theorems 2, 1′ and 1) and the identity
     T = lcm(m, rad N) are outside the compared statements.
-  # TODO: confirm the human author list for this formalization. "Dan Hawkley" is
-  # taken from the `Authors:` headers of GeneralDivisorTheorem/Basic.lean and
-  # Solution/GeneralDivisorTheorem.lean and from the git history.
+  # TODO: confirm. Evidence for "Dan Hawkley": the `Authors:` headers of
+  # GeneralDivisorTheorem/Basic.lean and Solution/GeneralDivisorTheorem.lean; the
+  # commit history of the GDT files; and pCwOrM/general-divisor-theorem
+  # (README, CONTRIBUTORS.md @ 7303fbe0) crediting "the original Lean challenge"
+  # to Dan Hawkley / thinkthoughts. How much of the Lean text was AI-generated is
+  # unrecorded (see automation.methods[0]); Palomar lists only humans here.
   authors:
     - "Dan Hawkley"
   license: "Apache-2.0"
-  # TODO: confirm the responsible maintainer(s).
+  # TODO: confirm. The repository owner is the GitHub account thinkthoughts; the
+  # GDT commits are authored as dan_hawkley / Dan Hawkley.
   responsible_maintainers:
     - "Dan Hawkley"
 
@@ -46,15 +51,20 @@ classification:
 
 sources:
   - title: "The General Divisor Theorem: Exact Density Correction under Residue Conditioning (Draft v3.3), Theorem 3"
-    # TODO: confirm the bibliographic author name to record. The PDF's byline is
-    # "thinkthoughts" (a GitHub handle).
+    # TODO: confirm the name form to publish. The PDF byline is "thinkthoughts";
+    # pCwOrM/general-divisor-theorem cites the same Draft v3.3 with author
+    # "Dan Hawkley" (README BibTeX entry thinkthoughts2026gdt; CONTRIBUTORS.md:
+    # "Author of the General Divisor Theorem Monograph").
     authors:
       - "thinkthoughts"
     type: "paper"
-    # TODO: choose one stable, versioned location. The repository README cites
-    # https://antiviolence.ai/gdt.pdf and General_Divisor_Theorem/README.md cites
-    # https://goodmath.app/divisor.pdf; confirm that both serve the same Draft v3.3
-    # as the committed copy.
+    # The committed copy is the stable identifier (sha256 below). It is
+    # byte-identical to gdt.pdf in pCwOrM/general-divisor-theorem @ 7303fbe0,
+    # which that repository cites as https://antiviolence.ai/gdt.pdf.
+    # TODO: choose the public URL to record (README: antiviolence.ai/gdt.pdf;
+    # General_Divisor_Theorem/README.md: goodmath.app/divisor.pdf). Neither URL
+    # could be fetched from the review environment.
+    id: "sha256:1d2e58ddaf9731f7a066ca9d0ec58bd8cf0c51633c0c03b7238ff69f60e5d671"
     location: "General_Divisor_Theorem/divisor.pdf (committed copy of Draft v3.3); also cited at https://antiviolence.ai/gdt.pdf"
     relationship: "formalizes"
     note: >-
@@ -105,12 +115,17 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/pCwOrM/general-divisor-theorem"
-    relationship: "independent"
+    relationship: "other"
     note: >-
-      Independent standalone GDT formalization by Volkan Dağlı (@pCwOrM), as
-      described in this repository's README (Zenodo DOI 10.5281/zenodo.23316070
-      per the README). TODO: confirm the DOI and pin a revision if a comparison
-      is to be claimed.
+      Separate GDT formalization led by Volkan Dağlı (@pCwOrM), observed at
+      revision 7303fbe0c7fa75189662439684e8b834ff068719. Zenodo: concept DOI
+      10.5281/zenodo.23316068, v3.0 DOI 10.5281/zenodo.23425590; this
+      repository's README cites 10.5281/zenodo.23316070, which that repository's
+      ZENODO_UPLOAD_GUIDE.md lists as the previous version. This README calls it
+      independent, while its CONTRIBUTORS.md credits Dan Hawkley with pull
+      requests #1 and #2 (discharging its axioms and adding density, limit and
+      correction files), so "other" is recorded. It supplies none of the proofs
+      compared here. TODO: confirm how the relationship should be described.
   - id: "https://github.com/thinkthoughts/gap-lean4-port-gdt"
     relationship: "other"
     note: >-
@@ -123,7 +138,11 @@ related_formalizations:
       Repository scaffolding origin. The first two commits of this repository's
       history (2026-09-02, Kenny Lau) are the ZetaZeros Challenge/Solution/
       Comparator template; no ZetaZeros source remains and no GDT mathematics
-      comes from it. TODO: confirm the upstream repository identifier.
+      comes from it. Verified: AxiomMath/ZetaZeros HEAD is
+      4bcaf70e544506c311d83a5a5b143a134b9fc5f7 with root commit
+      39771f686621cee227213eb7070ca1e2ab148f14, identical to this repository's
+      first two commits. The root file logo.svg was added in 39771f68 and is
+      retained, unreferenced.
 
 status:
   scope: >-
@@ -159,9 +178,10 @@ automation:
     # TODO: describe how the definitions and proofs in GeneralDivisorTheorem/Basic.lean
     # and Solution/GeneralDivisorTheorem.lean were produced. The repository records
     # only that "a ChatGPT-assisted implementation roadmap developed with Dan Hawkley"
-    # was shared with Volkan Dağlı (README); the tools, models and human role in writing
-    # this repository's proofs are not recorded. Replace method "other" with the
-    # accurate category (manual, copilot, agent or autonomous).
+    # was shared with Volkan Dağlı (README). The git history (ec66260) carries no
+    # AI co-author trailers or tool mentions, and the tools, models and human role in
+    # writing this repository's proofs are recorded nowhere. Replace method "other"
+    # with the accurate category (manual, copilot, agent or autonomous).
     - method: "other"
       models: []
       framework: "TODO: n/a or framework name"
@@ -182,21 +202,24 @@ automation:
         proof (statement and proof supplied in the maintainer's task brief); ran
         the build, lake comparator (Lean kernel, NanoDa, con-ron), axiom,
         import-closure and metadata checks recorded in docs/PALOMAR_READINESS.md;
-        and ran a web literature search. No existing theorem statement,
-        definition body or proof was changed.
+        and ran a web literature search. Task RPI-GDT-PALOMAR-003 added the
+        provenance and citation checks, docs/PALOMAR_RELEASE_REVIEW.md and a
+        verify.sh using `lake comparator --paranoid`. No existing theorem
+        statement, definition body or proof was changed.
       cost:
         wall_time: "one session"
         spend_usd: "not tracked"
         hardware: "cloud workspace"
-      prompting_notes: "Task briefs RPI-GDT-PALOMAR-001 and RPI-GDT-PALOMAR-002 (audit-first, minimal local patch, no push or submission)."
+      prompting_notes: "Task briefs RPI-GDT-PALOMAR-001, -002 and -003 (audit-first, minimal local patches, no push or submission)."
   spend_usd: "not tracked"
   notes: >-
     Mathematical authorship (the source paper), formalization implementation
     (the Lean development), AI assistance, kernel verification and independent
     specification review are distinct. Kernel verification: Comparator accepted
     the Solution against the Challenge with only propext, Quot.sound and
-    Classical.choice, and Lean's kernel, NanoDa and con-ron each accepted the
-    exported Solution under Lean v4.35.0-rc2 (see docs/PALOMAR_READINESS.md for
+    Classical.choice, and Lean's default and paranoid kernels, lean4lean,
+    NanoDa, con-leche and con-ron each accepted the exported Solution under
+    Lean v4.35.0-rc2 (see docs/PALOMAR_READINESS.md for
     the exact commands, tool versions and limitations of that run). Kernel acceptance establishes that the Lean
     statements are proved; the correspondence between those statements and the
     paper's informal claims rests on the specification audit recorded in
@@ -223,7 +246,9 @@ fidelity:
 
 review:
   # TODO: confirm. "unchecked" records that no independent human review of the
-  # specification has been completed. If the AI proof audits described in the
+  # specification has been completed. The paper's audit files
+  # (thinkthoughts/mathematical-basis @ e571a609, verification/general-divisor-theorem/)
+  # do not identify who or what performed the audits. If the AI proof audits described in the
   # paper's Appendix A, or the agent specification audit in
   # docs/PALOMAR_READINESS.md, are to be recorded, use "agent-reviewed" and name
   # the systems in `reviewers`.
@@ -285,6 +310,6 @@ alignment:
 
 acknowledgements: >-
   Mathlib and its dependencies (including Nat.radical_eq_prod_primeFactors);
-  Lean's lake comparator with the NanoDa and con-ron kernels; the AxiomMath
-  ZetaZeros Challenge/Solution/Comparator template from which this repository's
-  history begins (TODO: confirm wording).
+  Lean's lake comparator and its bundled checkers; Kenny Lau and Axiom Math for
+  the AxiomMath/ZetaZeros Challenge/Solution/Comparator template (commits
+  39771f68 and 4bcaf70e), from which this repository's history begins.
